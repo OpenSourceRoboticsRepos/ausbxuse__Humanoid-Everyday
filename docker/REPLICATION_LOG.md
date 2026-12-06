@@ -4,23 +4,23 @@ year: 2026
 repo: ausbxuse__Humanoid-Everyday
 url: https://github.com/ausbxuse/Humanoid-Everyday
 commit: 7c427fd
-paper: Humanoid Everyday: A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation
+paper: "Humanoid Everyday: A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation"
 languages: Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/fetch_task.sh, docker/demo/run_demo.sh, docker/demo/run_demo.py, docker/shim/he_imageio_ffmpeg_shim.py, docker/shim/sitecustomize.py
 base_image: python:3.10-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: downloaded 1 task zip compress_a_small_air_pump_g1 (G1, 2.44 GB zip / 3.3 GB extracted) from the authors' public Dropbox per-task links
 demo: Dataloader over all 40 episodes of one task (schema/dims/rate/tactile checks, sampled RGB+depth+LiDAR loading), README example, headless display_* helpers, he2lerobot conversion of 2 episodes to LeRobot parquet+mp4
 run_command: docker build --progress=plain -t osrr/ausbxuse__humanoid-everyday:demo . && docker/fetch_task.sh $D compress_a_small_air_pump_g1 && docker run --rm --name osrr_he_demo -u $(id -u):$(id -g) -e HOME=/tmp -v $D:/data osrr/ausbxuse__humanoid-everyday:demo
 result: success
-result_detail: compress_a_small_air_pump_g1: 40 episodes (1 empty), 12261 frames at 29.98 Hz, G1 dims 14 arm/15 leg/14 hand/18 tactile sensors, README states/actions 28-d, LiDAR 6.5-7.0k pts, 304 RGB/depth/LiDAR frames loaded; he2lerobot 2 eps -> 602 rows + mp4; 17/17 checks PASS
+result_detail: "compress_a_small_air_pump_g1: 40 episodes (1 empty), 12261 frames at 29.98 Hz, G1 dims 14 arm/15 leg/14 hand/18 tactile sensors, README states/actions 28-d, LiDAR 6.5-7.0k pts, 304 RGB/depth/LiDAR frames loaded; he2lerobot 2 eps -> 602 rows + mp4; 17/17 checks PASS"
 fixes: he2lerobot.py imopen(plugin="ffmpeg") not registered in any imageio -> sitecustomize shim registering an imageio-ffmpeg v3 writer; Pillow undeclared dependency added; display_* GUI calls replaced by file writers in the demo; empty episode_0 (data.json == []) skipped for README example/conversion (he2lerobot would assert on it)
 image_size: 2.42 GB
 build_minutes: 13
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
