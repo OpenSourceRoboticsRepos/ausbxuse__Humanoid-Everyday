@@ -51,3 +51,10 @@ docker build --progress=plain -t osrr/ausbxuse__humanoid-everyday:demo .
 docker/fetch_task.sh /path/to/data compress_a_small_air_pump_g1
 docker run --rm --name osrr_he_demo -v /path/to/data:/data osrr/ausbxuse__humanoid-everyday:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ausbxuse__humanoid-everyday:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ausbxuse__humanoid-everyday:demo osrr/ausbxuse__humanoid-everyday:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
