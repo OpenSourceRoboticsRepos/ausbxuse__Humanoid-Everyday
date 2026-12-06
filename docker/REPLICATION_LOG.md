@@ -105,7 +105,8 @@ state/action dims 28 as stated in README. Task sheet lists 259 tasks (paper/READ
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2026/repos/ausbxuse__Humanoid-Everyday
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ausbxuse__Humanoid-Everyday.git
+cd ausbxuse__Humanoid-Everyday
 docker build --progress=plain -t osrr/ausbxuse__humanoid-everyday:demo .
 D=/data/ecervera/replication_scratch/ausbxuse__Humanoid-Everyday/data
 docker/fetch_task.sh $D compress_a_small_air_pump_g1      # or: docker/fetch_task.sh --list
